@@ -37,15 +37,17 @@ export function SiteRow({ row }: SiteRowProps) {
         <p className="mt-0.5 text-sm text-stone-600">
           {unesco.countries.join(", ")}
         </p>
-        <p className="mt-0.5 text-sm text-stone-500">
+      </div>
+      <div className="flex max-w-full shrink-0 flex-col items-end gap-1.5">
+        <div className="flex max-w-full flex-wrap items-center justify-end gap-1.5">
+          <CategoryBadge category={unesco.category} />
+          {unesco.criteria.map((code) => (
+            <CriteriaBadge key={code} code={code} />
+          ))}
+        </div>
+        <p className="text-right text-sm text-stone-500 tabular-nums">
           Inscribed {unesco.dateInscribed}
         </p>
-      </div>
-      <div className="flex max-w-full flex-wrap items-center gap-1.5">
-        <CategoryBadge category={unesco.category} />
-        {unesco.criteria.map((code) => (
-          <CriteriaBadge key={code} code={code} />
-        ))}
       </div>
     </div>
   );
