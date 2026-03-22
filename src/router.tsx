@@ -4,7 +4,7 @@ import {
   createRouter,
   Outlet,
 } from "@tanstack/react-router";
-import { Home } from "./views/Home";
+import { SitesView } from "./views/SitesView";
 
 const rootRoute = createRootRoute({
   component: () => (
@@ -17,10 +17,16 @@ const rootRoute = createRootRoute({
 const indexRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/",
-  component: Home,
+  component: SitesView,
 });
 
-const routeTree = rootRoute.addChildren([indexRoute]);
+const sitesRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/sites",
+  component: SitesView,
+});
+
+const routeTree = rootRoute.addChildren([indexRoute, sitesRoute]);
 
 export const router = createRouter({ routeTree });
 
