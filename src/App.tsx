@@ -1,7 +1,7 @@
 export function App() {
   return (
-    <div>
-      <h1>UNESCO Bingo</h1>
+    <div className="font-body text-stone-800">
+      <h1 className="font-display text-3xl text-pank">UNESCO Bingo</h1>
     </div>
   );
 }
