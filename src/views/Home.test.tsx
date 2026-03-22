@@ -1,9 +1,9 @@
 import { render, screen } from "@testing-library/react";
 import { expect, test } from "vitest";
-import { App } from "./App";
+import { Home } from "./Home";
 
 test("renders placeholder heading", () => {
-  render(<App />);
+  render(<Home />);
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
     "UNESCO Bingo",
   );
