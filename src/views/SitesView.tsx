@@ -2,17 +2,22 @@ import { mergeSiteData } from "@/data/merge-site-data";
 import generatedSites from "@/data/sites.generated.json";
 import localSites from "@/data/sites.local.json";
 import { groupSitesByRegionAndCountry } from "@/lib/group-sites";
-import type { GeneratedSiteData, LocalSiteOverrides } from "@/types/site";
+import type {
+  GeneratedSiteData,
+  LocalSiteOverrides,
+  RegionGroupData,
+  Site,
+} from "@/types/site";
 import { Attribution } from "@/components/patterns/Attribution";
 import { SiteDirectory } from "@/components/patterns/SiteDirectory";
 
 export function SitesView() {
-  const merged = mergeSiteData(
+  const merged: GeneratedSiteData = mergeSiteData(
     generatedSites as GeneratedSiteData,
     localSites as LocalSiteOverrides,
   );
-  const sites = Object.values(merged);
-  const groups = groupSitesByRegionAndCountry(sites);
+  const sites: Site[] = Object.values(merged);
+  const groups: RegionGroupData[] = groupSitesByRegionAndCountry(sites);
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-12">
