@@ -65,3 +65,22 @@ export type LocalSiteOverrides = Record<
   string,
   LocalSiteOverride
 >;
+
+/** A site placed in a specific country context (for grouped display). */
+export interface SiteRowData {
+  site: Site;
+  /** The country this row appears under (relevant for transboundary sites). */
+  countryContext: string;
+}
+
+export interface CountryGroupData {
+  country: string;
+  sites: SiteRowData[];
+}
+
+export interface RegionGroupData {
+  region: string;
+  countries: CountryGroupData[];
+  /** Count of unique sites in the region (transboundary sites once). */
+  uniqueSiteCount: number;
+}
