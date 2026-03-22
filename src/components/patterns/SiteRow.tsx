@@ -19,7 +19,7 @@ export function SiteRow({ row }: SiteRowProps) {
   return (
     <div className="flex flex-row flex-wrap items-start gap-3 border-b border-stone-200 py-3 last:border-b-0">
       <SiteThumbnail src={thumb} alt={unesco.name} />
-      <div className="min-w-0 flex-1">
+      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
         <p className="font-display text-base leading-snug">
           {wikiUrl ? (
             <a
@@ -34,7 +34,7 @@ export function SiteRow({ row }: SiteRowProps) {
             <span className="text-sky-800">{unesco.name}</span>
           )}
         </p>
-        <p className="mt-0.5 text-sm text-stone-600">
+        <p className="text-sm text-stone-600">
           {unesco.countries.join(", ")}
         </p>
       </div>
