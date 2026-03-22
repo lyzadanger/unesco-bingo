@@ -9,7 +9,8 @@
   /* -------------------------
    * Typography
    * ------------------------- */
-  --font-display:
+  --font-display: "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-display-sc:
     "Playfair Display SC", Georgia, "Times New Roman", Times, serif;
   --font-body: Georgia, "Times New Roman", Times, serif;
 
@@ -94,7 +95,7 @@
   --secondary-foreground: var(--color-stone-900);
   --accent: var(--color-teal-accent-500);
   --accent-foreground: var(--color-stone-900);
-  --destructive: #dc2626;
+  --destructive: var(--color-amber-accent-800);
   --destructive-foreground: #fff;
   --link: var(--color-sky-800);
 }

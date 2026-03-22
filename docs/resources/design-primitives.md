@@ -2,8 +2,9 @@
 
 ## Typography
 
-- Titling and display font: Playfair Display SC (Google)
-  - Use true small caps when relevant
+- Display font: Playfair Display (Google), typically at
+  black (900) weight
+- Small caps display font: Playfair Display SC (Google)
 - Body font: Georgia, Times New Roman
 - Link color: TW sky-800
 
