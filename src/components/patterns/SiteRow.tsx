@@ -19,8 +19,8 @@ export function SiteRow({ row }: SiteRowProps) {
   return (
     <div className="flex flex-row flex-wrap items-start gap-3 border-b border-stone-200 py-3 last:border-b-0">
       <SiteThumbnail src={thumb} alt={unesco.name} />
-      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-        <p className="font-display text-base leading-snug">
+      <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <p className="m-0 font-display text-base leading-tight">
           {wikiUrl ? (
             <a
               href={wikiUrl}
@@ -34,18 +34,18 @@ export function SiteRow({ row }: SiteRowProps) {
             <span className="text-sky-800">{unesco.name}</span>
           )}
         </p>
-        <p className="text-sm text-stone-600">
+        <p className="m-0 text-sm leading-tight text-stone-600">
           {unesco.countries.join(", ")}
         </p>
       </div>
-      <div className="flex max-w-full shrink-0 flex-col items-end gap-1.5">
+      <div className="flex max-w-full shrink-0 flex-col items-end gap-1">
         <div className="flex max-w-full flex-wrap items-center justify-end gap-1.5">
           <CategoryBadge category={unesco.category} />
           {unesco.criteria.map((code) => (
             <CriteriaBadge key={code} code={code} />
           ))}
         </div>
-        <p className="text-right text-sm text-stone-500 tabular-nums">
+        <p className="m-0 text-right text-sm leading-tight text-stone-500 tabular-nums">
           Inscribed {unesco.dateInscribed}
         </p>
       </div>
