@@ -42,6 +42,7 @@ foundation for future UNESCO Bingo phases.
 3. Confirm local environment assumptions (Node/npm versions).
 
 **Deliverables**
+
 - Initialized project metadata
 - `AGENTS.md` present and aligned with project conventions
 
@@ -54,6 +55,7 @@ foundation for future UNESCO Bingo phases.
 3. Render a dead-simple placeholder page from app entry.
 
 **Deliverables**
+
 - Local app starts with `npm run dev`
 - Placeholder page renders successfully
 - Tests can execute with `npm test`
@@ -72,6 +74,7 @@ Create required structure and add placeholder index/readme files as needed:
 - `src/views/`
 
 **Deliverables**
+
 - Required directories exist and are discoverable for future work
 
 ### 4) Add linting and formatting
@@ -82,6 +85,7 @@ Create required structure and add placeholder index/readme files as needed:
 4. Ensure type imports use `import type` where relevant.
 
 **Deliverables**
+
 - `npm run lint` passes
 - `npm run format:check` passes
 
@@ -97,6 +101,7 @@ Create required structure and add placeholder index/readme files as needed:
 4. Establish expected token aliases for future `shadcn/ui` integration.
 
 **Deliverables**
+
 - Tailwind styles apply in app
 - Color and typography primitives are available and documented
 
@@ -107,6 +112,7 @@ Create required structure and add placeholder index/readme files as needed:
 3. Route `/` to a simple view component in `src/views`.
 
 **Deliverables**
+
 - App renders through router
 - Landing view is visible at root route
 
@@ -121,6 +127,7 @@ Create required structure and add placeholder index/readme files as needed:
 2. Record implementation notes and any deferred decisions.
 
 **Deliverables**
+
 - All scaffold checks pass
 - Completion notes captured in docs
 
