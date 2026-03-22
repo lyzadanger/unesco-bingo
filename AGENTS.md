@@ -12,7 +12,8 @@ See `docs/unesco-bingo-mvp.md` for the full MVP spec.
 - **Build/Dev**: Vite
 - **Tests**: Vitest
 - **CSS**: Tailwind CSS v4 with custom design tokens
-- **Routing**: TanStack Router
+- **Routing**: TanStack Router (code-based, not
+  file-based)
 - **Components**: `shadcn/ui` (radix variant only) for
   vendored primitives
 - **Linting**: ESLint + Prettier
@@ -32,11 +33,20 @@ src/
   types/            # Shared/domain types (local types
                     #   live with their owners)
   views/            # Feature/view-level components
+  router.tsx        # Code-based route definitions
 docs/
   plans/            # Step-by-step implementation plans
   requirements/     # Requirements per step
   resources/        # Design primitives, reference material
 ```
+
+## Routing
+
+Routes are defined in `src/router.tsx` using TanStack
+Router's code-based API. New routes should be added as
+`createRoute()` calls and appended to the route tree.
+The file-based routing plugin is intentionally not used
+to keep the dependency footprint minimal.
 
 ## Coding conventions
 
