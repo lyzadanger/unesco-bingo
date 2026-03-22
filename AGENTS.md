@@ -45,8 +45,9 @@ docs/
 Routes are defined in `src/router.tsx` using TanStack
 Router's code-based API. New routes should be added as
 `createRoute()` calls and appended to the route tree.
-The file-based routing plugin is intentionally not used
-to keep the dependency footprint minimal.
+The file-based routing plugin (`@tanstack/router-plugin`)
+is intentionally not used to keep the dependency footprint
+minimal.
 
 ## Coding conventions
 

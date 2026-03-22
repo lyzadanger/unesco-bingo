@@ -22,10 +22,8 @@ All acceptance criteria met. The following commands pass:
   does not yet declare ESLint 10 peer support. Pinned to
   ESLint 9 with `defineConfig` from `eslint/config`.
 
-- **Split tsconfig.** Uses project references
-  (`tsconfig.app.json` + `tsconfig.node.json`) so the
-  TypeScript project service covers both app sources and
-  build config files for type-checked linting.
+- **Single tsconfig.** One `tsconfig.json` includes both
+  app sources and build config files, keeping things simple.
 
 - **shadcn/ui tokens stubbed, not installed.** Semantic
   token aliases (`--primary`, `--background`, etc.) are
