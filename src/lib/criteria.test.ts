@@ -15,6 +15,16 @@ describe("getCriterionLabel", () => {
   it("returns the raw code when unknown", () => {
     expect(getCriterionLabel("c99")).toBe("c99");
   });
+
+  it("normalizes uppercase API codes", () => {
+    expect(getCriterionLabel("C3")).toBe("(iii)");
+    expect(getCriterionLabel("N10")).toBe("(x)");
+  });
+
+  it("accepts roman slugs used by some data sources", () => {
+    expect(getCriterionLabel("iii")).toBe("(iii)");
+    expect(getCriterionLabel("IV")).toBe("(iv)");
+  });
 });
 
 describe("getCriterionType", () => {
@@ -30,5 +40,11 @@ describe("getCriterionType", () => {
 
   it("treats unknown codes as cultural for styling", () => {
     expect(getCriterionType("x1")).toBe("cultural");
+  });
+
+  it("classifies roman slugs vii–x as natural", () => {
+    expect(getCriterionType("vii")).toBe("natural");
+    expect(getCriterionType("x")).toBe("natural");
+    expect(getCriterionType("iii")).toBe("cultural");
   });
 });

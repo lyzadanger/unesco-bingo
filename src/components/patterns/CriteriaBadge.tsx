@@ -9,7 +9,7 @@ export function CriteriaBadge({ code }: CriteriaBadgeProps) {
   return (
     <Badge
       variant="outline"
-      className="rounded-full border-stone-300 px-1.5 py-0 text-[0.65rem] font-normal text-stone-600"
+      className="h-auto min-h-5 overflow-visible rounded-full border-stone-300 px-2 py-0.5 text-[0.65rem] font-normal leading-none text-stone-600"
     >
       {getCriterionLabel(code)}
     </Badge>

@@ -7,16 +7,33 @@ type SiteRowProps = {
   row: SiteRowData;
 };
 
+const titleLinkClass =
+  "font-display text-base text-sky-800 underline decoration-sky-800/35 underline-offset-2 transition-colors hover:text-sky-900 hover:decoration-sky-900/50 focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pank-400";
+
 export function SiteRow({ row }: SiteRowProps) {
   const { site } = row;
   const { unesco } = site;
   const thumb = site.wikipedia.wikipediaThumbnailUrl;
+  const wikiUrl = site.wikipedia.wikipediaUrl;
 
   return (
     <div className="flex flex-row flex-wrap items-start gap-3 border-b border-stone-200 py-3 last:border-b-0">
       <SiteThumbnail src={thumb} alt={unesco.name} />
       <div className="min-w-0 flex-1">
-        <p className="font-display text-base text-sky-800">{unesco.name}</p>
+        <p className="font-display text-base leading-snug">
+          {wikiUrl ? (
+            <a
+              href={wikiUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={titleLinkClass}
+            >
+              {unesco.name}
+            </a>
+          ) : (
+            <span className="text-sky-800">{unesco.name}</span>
+          )}
+        </p>
         <p className="mt-0.5 text-sm text-stone-600">
           {unesco.countries.join(", ")}
         </p>
