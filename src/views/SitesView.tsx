@@ -23,7 +23,7 @@ export function SitesView() {
         Browse every UNESCO World Heritage Site, organized by region and
         country. Mark visits and share your progress in upcoming updates.
       </p>
-      <div className="mt-10">
+      <div className="mt-10 rounded-lg border border-stone-200 bg-white p-1 shadow-sm sm:p-2">
         <SiteDirectory groups={groups} />
       </div>
       <Attribution />
