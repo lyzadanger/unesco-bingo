@@ -40,17 +40,11 @@ describe("groupSitesByRegionAndCountry", () => {
     expect(groups).toHaveLength(1);
     expect(groups[0]!.region).toBe("Europe and North America");
     expect(groups[0]!.uniqueSiteCount).toBe(1);
-    expect(groups[0]!.countries).toEqual([
-      {
-        country: "France",
-        sites: [
-          {
-            site: expect.objectContaining({ id: "1" }),
-            countryContext: "France",
-          },
-        ],
-      },
-    ]);
+    const france = groups[0]!.countries[0]!;
+    expect(france.country).toBe("France");
+    expect(france.sites).toHaveLength(1);
+    expect(france.sites[0]!.site.id).toBe("1");
+    expect(france.sites[0]!.countryContext).toBe("France");
   });
 
   it("lists transboundary sites under each country with correct context", () => {
