@@ -1,4 +1,6 @@
 import type { SiteRowData } from "@/types/site";
+import { Box } from "@/components/ui/layout/Box";
+import { FlexColumn, FlexRow } from "@/components/ui/layout/Flex";
 import { CategoryBadge } from "./CategoryBadge";
 import { CriteriaBadge } from "./CriteriaBadge";
 import { SiteThumbnail } from "./SiteThumbnail";
@@ -17,10 +19,13 @@ export function SiteRow({ row }: SiteRowProps) {
   const wikiUrl = site.wikipedia.wikipediaUrl;
 
   return (
-    <div className="flex flex-row flex-wrap items-start gap-3 border-b border-stone-200 py-3 last:border-b-0">
+    <FlexRow
+      spacing={3}
+      className="flex-wrap items-start border-b border-stone-200 py-3 last:border-b-0"
+    >
       <SiteThumbnail src={thumb} alt={unesco.name} />
-      <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <div className="font-display text-base leading-tight">
+      <FlexColumn spacing={1} className="min-w-0 flex-1">
+        <Box className="font-display text-base leading-tight">
           {wikiUrl ? (
             <a
               href={wikiUrl}
@@ -33,22 +38,25 @@ export function SiteRow({ row }: SiteRowProps) {
           ) : (
             <span className="text-sky-800">{unesco.name}</span>
           )}
-        </div>
-        <div className="m-0 text-sm leading-tight text-stone-600">
+        </Box>
+        <Box className="m-0 text-sm leading-tight text-stone-600">
           {unesco.countries.join(", ")}
-        </div>
-      </div>
-      <div className="flex max-w-full shrink-0 flex-col items-end gap-1">
-        <div className="flex max-w-full flex-wrap items-center justify-end gap-1.5">
+        </Box>
+      </FlexColumn>
+      <FlexColumn spacing={1} className="max-w-full shrink-0 items-end">
+        <FlexRow
+          spacing={1.5}
+          className="max-w-full flex-wrap items-center justify-end"
+        >
           <CategoryBadge category={unesco.category} />
           {unesco.criteria.map((code) => (
             <CriteriaBadge key={code} code={code} />
           ))}
-        </div>
+        </FlexRow>
         <p className="m-0 text-right text-sm leading-tight text-stone-500 tabular-nums">
           Inscribed {unesco.dateInscribed}
         </p>
-      </div>
-    </div>
+      </FlexColumn>
+    </FlexRow>
   );
 }

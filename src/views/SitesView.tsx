@@ -8,6 +8,7 @@ import type {
   RegionGroupData,
   Site,
 } from "@/types/site";
+import { Box } from "@/components/ui/layout/Box";
 import { Attribution } from "@/components/patterns/Attribution";
 import { SiteDirectory } from "@/components/patterns/SiteDirectory";
 
@@ -28,9 +29,9 @@ export function SitesView() {
         Browse every UNESCO World Heritage Site, organized by region and
         country. Mark visits and share your progress in upcoming updates.
       </p>
-      <div className="mt-10 rounded-lg border border-stone-200 bg-white p-1 shadow-sm sm:p-2">
+      <Box className="mt-10 rounded-lg border border-stone-200 bg-white p-1 shadow-sm sm:p-2">
         <SiteDirectory groups={groups} />
-      </div>
+      </Box>
       <Attribution />
     </main>
   );

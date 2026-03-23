@@ -4,13 +4,14 @@ import {
   createRouter,
   Outlet,
 } from "@tanstack/react-router";
+import { Box } from "@/components/ui/layout/Box";
 import { SitesView } from "./views/SitesView";
 
 const rootRoute = createRootRoute({
   component: () => (
-    <div className="min-h-screen font-body text-stone-800">
+    <Box className="min-h-screen font-body text-stone-800">
       <Outlet />
-    </div>
+    </Box>
   ),
 });
 

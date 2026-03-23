@@ -7,10 +7,7 @@ type CriteriaBadgeProps = {
 };
 
 /** Matches CategoryBadge accents: (i)–(vi) = cultural, (vii)–(x) = natural. */
-const toneClassName: Record<
-  ReturnType<typeof getCriterionType>,
-  string
-> = {
+const toneClassName: Record<ReturnType<typeof getCriterionType>, string> = {
   cultural:
     "border-violet-accent-300 bg-violet-accent-100 text-violet-accent-900",
   natural: "border-teal-accent-300 bg-teal-accent-100 text-teal-accent-900",

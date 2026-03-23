@@ -1,4 +1,5 @@
 import { ImageIcon } from "lucide-react";
+import { Box } from "@/components/ui/layout/Box";
 
 type SiteThumbnailProps = {
   src?: string;
@@ -18,11 +19,11 @@ export function SiteThumbnail({ src, alt }: SiteThumbnailProps) {
   }
 
   return (
-    <div
+    <Box
       className="flex size-12 shrink-0 items-center justify-center rounded-md bg-stone-200 text-stone-500"
       aria-hidden
     >
       <ImageIcon className="size-5" strokeWidth={1.5} />
-    </div>
+    </Box>
   );
 }
